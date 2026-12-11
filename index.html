@@ -55,6 +55,7 @@ body {
     display: inline-block;
     text-align: center;
     min-width: 150px;
+    border: none;
 }
 .btn-instalar:hover { background: #16a34a; transform: scale(1.05); }
 .btn-instalar:active { transform: scale(0.95); }
@@ -77,7 +78,7 @@ body {
 .btn-ios:hover { background: #1e293b; transform: scale(1.04); }
 .btn-ios:active { transform: scale(0.96); }
 
-/* Modal iOS */
+/* Modal iOS e PWA */
 .modal-overlay {
     display: none;
     position: fixed;
@@ -264,9 +265,8 @@ body {
         <div class="botoes-container">
             <a href="https://artistas-do-quirino.vercel.app/" target="_blank" class="paleta-btn">🎨 Versão Web</a>
 
-            <!-- Botão Android -->
-            <a href="https://github.com/lenilsonxavier-dev/Artistas-do-Quirino/releases/latest/download/pequenosartistasdoquirino.apk"
-               target="_blank" class="btn-instalar" id="btnAndroid">📲 Baixar App</a>
+            <!-- Botão Android / PWA -->
+            <button type="button" class="btn-instalar" id="btnAndroid" onclick="abrirModalAndroid()">📲 Instalar App (PWA)</button>
 
             <!-- Botão iOS -->
             <button type="button" class="btn-ios" onclick="abrirModalIOS()">🍏 Usuários iPhone / iPad</button>
@@ -274,6 +274,23 @@ body {
     </div>
 
     <div class="erro" id="erroBox"></div>
+</div>
+
+<!-- MODAL ANDROID / PWA -->
+<div class="modal-overlay" id="modalAndroid" onclick="if(event.target === this) fecharModalAndroid()">
+    <div class="modal-card">
+        <div style="font-size: 38px; margin-bottom: 6px;">📲</div>
+        <h3>Instalar App no Android / PC</h3>
+        <div class="modal-passos">
+            <strong>1.</strong> Toque em <strong>Abrir e Instalar</strong> abaixo (use o navegador <strong>Chrome</strong>).<br><br>
+            <strong>2.</strong> Na tela inicial do app, toque em <strong>"Instalar App (PWA)"</strong> ou abra o menu <strong>⋮</strong> do navegador e escolha <strong>"Instalar aplicativo"</strong>.<br><br>
+            <em>Pronto! O app instala direto no celular sem precisar de APK e com o microfone funcionando normalmente.</em>
+        </div>
+        <div class="modal-acoes">
+            <a href="https://artistas-do-quirino.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-modal-abrir" onclick="fecharModalAndroid()">Abrir e Instalar</a>
+            <button type="button" class="btn-modal-fechar" onclick="fecharModalAndroid()">Fechar</button>
+        </div>
+    </div>
 </div>
 
 <!-- MODAL iOS -->
@@ -391,6 +408,10 @@ body {
 </div>
 
 <script>
+    // ======== Modal Android / PWA ========
+    function abrirModalAndroid() { document.getElementById('modalAndroid').style.display = 'flex'; }
+    function fecharModalAndroid() { document.getElementById('modalAndroid').style.display = 'none'; }
+
     // ======== Modal iOS ========
     function abrirModalIOS() { document.getElementById('modalIOS').style.display = 'flex'; }
     function fecharModalIOS() { document.getElementById('modalIOS').style.display = 'none'; }
